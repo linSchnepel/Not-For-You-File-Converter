@@ -20,19 +20,12 @@ namespace ui {
 
         std::transform(input.begin(), input.end(), input.begin(), ::tolower);
 
-        switch(input) {
-            case "y":
-            case "ye":
-            case "yes":
-                return true;
-                break;
-            case "n":
-            case "no":
-                return false;
-                break;
-            default:
-                return defaultAnswer
-        }
+        if (input == "y" || input == "ye" || input == "yes") return true;
+        if (input == "n" || input == "no")                   return false;
+ 
+        if (input.empty()) return defaultAnswer;
+ 
+        return defaultAnswer;
     }
 
     int promptValidInt(std::string_view prompt, int min, int max) {
